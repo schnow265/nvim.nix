@@ -7,7 +7,7 @@ final: prev: {
     src =
       ((import ./.tack) {
         overrides = tackOverrides;
-        pkgs = prev;
+        pkgs = final;
       })._patched.neovim;
 
     # we don't need to run these checks as they don't properly work.
