@@ -38,6 +38,19 @@ With home-manager or NixOS, set `programs.nvf.settings.my.neovimPatches`.
 
 ## Usage
 
+Add this flake as an input. To build it against your own `nixpkgs`, use
+`follows`:
+
+```nix
+inputs.<input-name> = {
+  url = "github:schnow265/nvf.nix";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+```
+
+`nix flake update` updates the pins, including Neovim's source (the `neovim`
+input).
+
 ### home-manager
 
 After adding the input, add the following statemept to your `modules` array:

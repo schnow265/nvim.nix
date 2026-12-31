@@ -17,7 +17,7 @@ final: prev: {
       patch;
 
   neovim-unwrapped = prev.neovim-unwrapped.overrideAttrs (old: {
-    version = builtins.substring 0 7 inputs._meta.neovim.rev;
+    version = inputs.neovim.shortRev;
     src = inputs.neovim;
     patches = (old.patches or [ ]) ++ map final.fetchNeovimPatch final.neovimPatches;
 

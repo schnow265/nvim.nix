@@ -1,11 +1,26 @@
 {
   description = "schnow265's neovim";
 
-  # Inputs are pinned by tack, see .tack/pins.toml
+  inputs = {
+    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+
+    nvf = {
+      url = "github:notashelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    import-tree.url = "github:denful/import-tree";
+
+    # Neovim's source, built by ./overlay.nix
+    neovim = {
+      url = "github:neovim/neovim";
+      flake = false;
+    };
+  };
+
   outputs =
-    { self, ... }@args:
+    inputs:
     let
-      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
       inherit (inputs.nixpkgs) lib;
 
       overlay = import ./overlay.nix { inherit inputs; };
