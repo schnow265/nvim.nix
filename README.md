@@ -8,6 +8,7 @@ My nvim config, made using [nvf](https://nvf.notashelf.dev)
 
 - dynamic [LSP Server setup](./config/plugins/lsp/servers.nix)
 - [per-project configuration](#per-project)
+- the ability to [patch neovim](#patches)
 
 ## Defaults
 
@@ -133,6 +134,11 @@ URL changes when the PR is updated, which makes its hash stale.
 
 The URL should end in `.diff` to get the actual diff the MR provides.
 
+Once a patch has landed in the pinned Neovim source (usually after a
+`nix flake update`), the build fails and names the patch to remove. A patch that
+was changed before it was merged is not detected and fails as a normal patch
+conflict.
+
 Add more from an nvf module, such as a file passed to `mkNeovim`:
 
 ```nix
@@ -146,4 +152,4 @@ Add more from an nvf module, such as a file passed to `mkNeovim`:
 }
 ```
 
-With home-manager or NixOS, set `programs.nvf.settings.my.neovimPatches`.
+With home-manager or NixOS, set `programs.nvf.settings.neovim.neovimPatches`.

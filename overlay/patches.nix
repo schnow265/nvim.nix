@@ -27,4 +27,8 @@
     url = "https://github.com/neovim/neovim/pull/43504.diff";
     hash = "sha256-VPqFZzG5+GMiBPionKpXGE/7Sn3Pnl0M4ymz6CLIhTY=";
   }
+  {
+    url = "https://github.com/neovim/neovim/pull/43642.diff";
+    hash = "sha256-reLvAPOVxlYd3yz8q4P45+FqpqhOtpTMnHXg9S2WcdM=";
+  }
 ]

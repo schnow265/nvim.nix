@@ -19,8 +19,6 @@
   };
 
   config = lib.mkIf (config.neovim.neovimPatches != [ ]) {
-    vim.package = pkgs.neovim-unwrapped.overrideAttrs (old: {
-      patches = old.patches ++ map pkgs.fetchNeovimPatch config.neovim.neovimPatches;
-    });
+    vim.package = pkgs.patchNeovim pkgs.neovim-unwrapped config.neovim.neovimPatches;
   };
 }
