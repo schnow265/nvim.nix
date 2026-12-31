@@ -52,19 +52,5 @@
             }).neovim;
         }
       );
-
-      devShells = forEachSupportedSystem (
-        { pkgs, system }:
-        {
-          default = pkgs.mkShellNoCC {
-            packages = [
-              self.formatter.${system}
-              pkgs.tack
-            ];
-          };
-        }
-      );
-
-      formatter = forEachSupportedSystem ({ pkgs, ... }: pkgs.nixfmt);
     };
 }
