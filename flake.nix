@@ -8,10 +8,7 @@
       inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
       inherit (inputs.nixpkgs) lib;
 
-      overlay = import ./overlay.nix {
-        inherit inputs;
-        tackOverrides = args.tackOverrides or { };
-      };
+      overlay = import ./overlay.nix { inherit inputs; };
 
       # The Neovim config itself, a list of nvf modules
       settings = [ (inputs.import-tree ./config) ];

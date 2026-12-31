@@ -4,9 +4,37 @@ My nvim config, made using [nvf](https://nvf.notashelf.dev)
 
 ## Special "Features"
 
-- Patched `nvim` via [`tack`](./.tack/tack.toml)
 - *fun* [lsp setup](./config/plugins/lsp/servers.nix)
 - [per-project features](#per-project)
+
+### Patches
+
+Neovim is built from upstream with the patches in [`patches.nix`](./patches.nix).
+A patch can be:
+
+- `{ url = "https://..."; hash = "sha256-..."; }`
+- `"https://..."`: no hash, but the build then needs `--impure`
+- a local file (`./fix.patch`) or a derivation
+
+`nix store prefetch-file <url>` prints the hash of a URL. A GitHub pull request
+URL changes when the PR is updated, which makes its hash stale.
+
+The URL should end in `.diff` to get the actual diff the MR provides.
+
+Add more from an nvf module, such as a file passed to `mkNeovim`:
+
+```nix
+{
+  my.neovimPatches = [
+    {
+      url = "https://github.com/neovim/neovim/pull/<number>.diff";
+      hash = "sha256-...";
+    }
+  ];
+}
+```
+
+With home-manager or NixOS, set `programs.nvf.settings.my.neovimPatches`.
 
 ## Usage
 

@@ -20,12 +20,3 @@ url = "gh:denful/import-tree"
 [inputs.neovim]
 url = "gh:neovim/neovim"
 type = "fetch"
-patches = [
-    "https://github.com/neovim/neovim/pull/43353.patch",
-    "https://github.com/neovim/neovim/pull/43363.patch",
-    "https://github.com/neovim/neovim/pull/43406.patch",
-    "https://github.com/neovim/neovim/pull/43435.patch",
-    "https://github.com/neovim/neovim/pull/43439.patch",
-    "https://github.com/neovim/neovim/pull/43492.patch",
-    "https://github.com/neovim/neovim/pull/43504.patch",
-]
