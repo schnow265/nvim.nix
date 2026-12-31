@@ -38,4 +38,7 @@ If you don't want to start using home-manager, you can add it to the profile ins
 
 ```shell
 nix profile add github:schnow265/nvf.nix
+
+# then just call nvim as usual
+nvim
 ```
