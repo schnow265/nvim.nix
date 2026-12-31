@@ -1,5 +1,5 @@
 {
-  description = "Neovim, configured with nvf";
+  description = "schnow265's neovim";
 
   # Inputs are pinned by tack, see .tack/pins.toml
   outputs =
