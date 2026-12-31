@@ -41,6 +41,8 @@
 
       homeModules.default = import ./modules/home.nix { inherit inputs overlay settings; };
 
+      nixosModules.default = import ./modules/nixos.nix { inherit inputs overlay settings; };
+
       # Standalone Neovim: `nix run .`
       packages = forEachSupportedSystem (
         { pkgs, ... }:

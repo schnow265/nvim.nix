@@ -19,6 +19,16 @@ inputs.<input-name>.homeModules.default
 
 > The Plugin `barbar.nvim` uses the JSON license, so the package has to be added manually to `nixpkgs.config.allowUnfreePredicate` for this to work properly.
 
+### NixOS
+
+After adding the input, add the following statement to your `modules` array:
+
+```nix
+inputs.<input-name>.nixosModules.default
+```
+
+> The `barbar.nvim` license note above applies here too.
+
 ### Running from Git
 
 You just need to have nix installed and the features `nix-command` and `flakes` enabled in your config.
