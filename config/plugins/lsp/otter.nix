@@ -28,7 +28,16 @@ in {
       {
         event = [ "BufEnter" ];
         desc = "Activate otter for embedded languages";
-        command = "OtterActivate";
+        # buffers without a parser (such as the empty start buffer) are skipped,
+        # as otter prints a message for them
+        callback = mkLuaInline /* lua */ ''
+          function(args)
+            local ok, parser = pcall(vim.treesitter.get_parser, args.buf)
+            if ok and parser then
+              require("otter").activate()
+            end
+          end
+        '';
       }
     ];
   };
