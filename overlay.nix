@@ -1,9 +1,14 @@
 # Neovim built from the pinned upstream source, with the patches in .tack/pins.toml
-{ inputs }:
+{ inputs, tackOverrides }:
 final: prev: {
   neovim-unwrapped = prev.neovim-unwrapped.overrideAttrs (old: {
     version = builtins.substring 0 7 inputs._meta.neovim.rev;
-    src = inputs.neovim;
+    # a derivation, so a build creates the patched tree when it is missing
+    src =
+      ((import ./.tack) {
+        overrides = tackOverrides;
+        pkgs = prev;
+      })._patched.neovim;
 
     # we don't need to run these checks as they don't properly work.
     doCheck = false;
