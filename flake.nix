@@ -23,18 +23,27 @@
       ];
 
       forEachSupportedSystem =
-        f:
-        lib.genAttrs supportedSystems (
-          system:
-          f {
-            inherit system;
-            pkgs = import inputs.nixpkgs {
-              inherit system;
-              config.allowUnfree = true;
-              overlays = [ overlay ];
-            };
-          }
-        );
+        f: lib.genAttrs supportedSystems (system: f { inherit system; });
+
+      pkgsFor =
+        system:
+        import inputs.nixpkgs {
+          inherit system;
+          config.allowUnfree = true;
+          overlays = [ overlay ];
+        };
+
+      # This config, plus the modules found at `path`: a directory of .nix files
+      # (imported recursively, skipping names starting with `_`) or a single file.
+      mkNeovim =
+        {
+          system,
+          path ? null,
+        }:
+        (inputs.nvf.lib.neovimConfiguration {
+          pkgs = pkgsFor system;
+          modules = settings ++ lib.optional (path != null) (inputs.import-tree path);
+        }).neovim;
     in
     {
       overlays.default = overlay;
@@ -43,15 +52,14 @@
 
       nixosModules.default = import ./modules/nixos.nix { inherit inputs overlay settings; };
 
+      # Per-project Neovim, see the README
+      lib.mkNeovim = mkNeovim;
+
       # Standalone Neovim: `nix run .`
       packages = forEachSupportedSystem (
-        { pkgs, ... }:
+        { system }:
         {
-          default =
-            (inputs.nvf.lib.neovimConfiguration {
-              inherit pkgs;
-              modules = settings;
-            }).neovim;
+          default = mkNeovim { inherit system; };
         }
       );
     };

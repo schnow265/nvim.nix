@@ -1,5 +1,15 @@
-{ lib, ... }:
+# `my.languages`, `my.lsps` and `my.servers` are lists that other modules (such
+# as the files passed to `mkNeovim`) can add to.
+{ lib, config, ... }:
 let
+  mkNames =
+    description:
+    lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      inherit description;
+    };
+
   languages = [
     "clang"
     "cmake"
@@ -57,11 +67,25 @@ in
     "servers"
   ]) servers;
 
-  vim.languages = lib.genAttrs languages (_: {
-    enable = true;
-  });
+  options.my = {
+    languages = mkNames "Languages to enable as `vim.languages.<name>`.";
+    lsps = mkNames "LSP presets to enable as `vim.lsp.presets.<name>`.";
+    servers = mkNames "Servers to enable as `vim.lsp.servers.<name>`.";
+  };
 
-  vim.lsp.presets = lib.genAttrs lsps (_: {
-    enable = true;
-  });
+  config = {
+    my = { inherit languages lsps servers; };
+
+    vim.languages = lib.genAttrs config.my.languages (_: {
+      enable = true;
+    });
+
+    vim.lsp.presets = lib.genAttrs config.my.lsps (_: {
+      enable = true;
+    });
+
+    vim.lsp.servers = lib.genAttrs config.my.servers (_: {
+      enable = true;
+    });
+  };
 }
