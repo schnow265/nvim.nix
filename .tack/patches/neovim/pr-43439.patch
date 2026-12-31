@@ -39,10 +39,10 @@ index ef23dd11b11b12..67fb55571c974d 100644
  different command is used instead, or you can use |/\v| and friends.  The
  reason is that the flags can only be found by skipping the pattern, and in
 diff --git a/runtime/doc/news.txt b/runtime/doc/news.txt
-index d26ab1cb64ebbd..43a7a67d7a90c3 100644
+index eee6fd08b3948b..134c9e1f4439ef 100644
 --- a/runtime/doc/news.txt
 +++ b/runtime/doc/news.txt
-@@ -140,6 +140,9 @@ TERMINAL
+@@ -143,6 +143,9 @@ TERMINAL
  TREESITTER
  
  • |Query:iter_matches()| supports specifying starting and ending columns.
