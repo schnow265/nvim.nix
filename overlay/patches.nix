@@ -1,4 +1,3 @@
-# Patches applied to Neovim, in order. See the README for the accepted forms.
 [
   {
     url = "https://github.com/neovim/neovim/pull/43353.diff";

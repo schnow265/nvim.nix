@@ -23,7 +23,7 @@
     let
       inherit (inputs.nixpkgs) lib;
 
-      overlay = import ./overlay.nix { inherit inputs; };
+      overlay = import ./overlay { inherit inputs; };
 
       # The Neovim config itself, a list of nvf modules
       settings = [ (inputs.import-tree ./config) ];

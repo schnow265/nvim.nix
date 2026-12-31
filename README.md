@@ -1,40 +1,13 @@
 # nvf.nix
 
+> Let's just framework a framework
+
 My nvim config, made using [nvf](https://nvf.notashelf.dev)
 
 ## Special "Features"
 
-- *fun* [lsp setup](./config/plugins/lsp/servers.nix)
-- [per-project features](#per-project)
-
-### Patches
-
-Neovim is built from upstream with the patches in [`patches.nix`](./patches.nix).
-A patch can be:
-
-- `{ url = "https://..."; hash = "sha256-..."; }`
-- `"https://..."`: no hash, but the build then needs `--impure`
-- a local file (`./fix.patch`) or a derivation
-
-`nix store prefetch-file <url>` prints the hash of a URL. A GitHub pull request
-URL changes when the PR is updated, which makes its hash stale.
-
-The URL should end in `.diff` to get the actual diff the MR provides.
-
-Add more from an nvf module, such as a file passed to `mkNeovim`:
-
-```nix
-{
-  my.neovimPatches = [
-    {
-      url = "https://github.com/neovim/neovim/pull/<number>.diff";
-      hash = "sha256-...";
-    }
-  ];
-}
-```
-
-With home-manager or NixOS, set `programs.nvf.settings.my.neovimPatches`.
+- dynamic [LSP Server setup](./config/plugins/lsp/servers.nix)
+- [per-project configuration](#per-project)
 
 ## Usage
 
@@ -84,7 +57,20 @@ nix run github:schnow265/nvf.nix
 nix run github:schnow265/nvf.nix -- path/to/item
 ```
 
-### Per project
+### Add to Profile
+
+If you don't want to start using home-manager, you can add it to the profile instead.
+
+```shell
+nix profile add github:schnow265/nvf.nix
+
+# then just call nvim as usual
+nvim
+```
+
+### Special Features
+
+#### Per project
 
 `lib.mkNeovim` builds this config plus the modules of a project. `path` is either
 a directory of `.nix` files or a single file.
@@ -120,13 +106,32 @@ The extras `my.languages`, `my.lsps` and `my.servers` add to the lists in [`serv
 Files in a directory are imported recursively using `import-tree` (files / folders starting with `_` are ignored).
 Ensure that all config files are tracked by Git for the flake to see it.
 
-### Add to Profile
+#### Patches
 
-If you don't want to start using home-manager, you can add it to the profile instead.
+Neovim is built from upstream with the patches in [`patches.nix`](./overlay/patches.nix).
 
-```shell
-nix profile add github:schnow265/nvf.nix
+A patch can be:
 
-# then just call nvim as usual
-nvim
+- `{ url = "https://..."; hash = "sha256-..."; }`
+- `"https://..."`: no hash, but the build then needs `--impure`
+- a local file (`./fix.patch`) or a derivation
+
+`nix store prefetch-file <url>` prints the hash of a URL. A GitHub pull request
+URL changes when the PR is updated, which makes its hash stale.
+
+The URL should end in `.diff` to get the actual diff the MR provides.
+
+Add more from an nvf module, such as a file passed to `mkNeovim`:
+
+```nix
+{
+  my.neovimPatches = [
+    {
+      url = "https://github.com/neovim/neovim/pull/<number>.diff";
+      hash = "sha256-...";
+    }
+  ];
+}
 ```
+
+With home-manager or NixOS, set `programs.nvf.settings.my.neovimPatches`.
