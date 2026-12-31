@@ -1,7 +1,7 @@
 { lib, ... }: let
   inherit (lib.generators) mkLuaInline;
 in {
-  settings.Lua = {
+  vim.lsp.servers.lua-language-server.settings.Lua = {
     runtime.version = "LuaJIT";
     workspace.library = [ (mkLuaInline "vim.env.VIMRUNTIME") ];
   };

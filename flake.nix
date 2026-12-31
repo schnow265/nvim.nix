@@ -67,6 +67,24 @@
       # Per-project Neovim, see the README
       lib.mkNeovim = mkNeovim;
 
+      # Tools for working on this repo: `nix develop`
+      devShells = forEachSupportedSystem (
+        { system }:
+        let
+          pkgs = inputs.nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShellNoCC {
+            packages = [
+              (mkNeovim {
+                inherit system;
+                path = ./.nvim;
+              })
+            ];
+          };
+        }
+      );
+
       # Standalone Neovim: `nix run .`
       packages = forEachSupportedSystem (
         { system }:

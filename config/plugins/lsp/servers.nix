@@ -11,18 +11,9 @@ let
     };
 
   languages = [
-    "clang"
-    "cmake"
-    "csharp"
-    "elixir"
     "env"
-    "fsharp"
     "json"
-    "lua"
     "markdown"
-    "nix"
-    "python"
-    "query"
     "toml"
   ];
 
@@ -32,9 +23,7 @@ let
 
   # Each name is enabled as `vim.lsp.servers.<name>`, and configured by
   # `./_servers/<name>.nix` if that file exists.
-  servers = [
-    "lua-language-server"
-  ];
+  servers = [ ];
 
   # Imports `dir/<name>.nix` (if present) as the value of `vim.<path>.<name>`.
   # The file may be a plain attrset or a module-style function, and may set

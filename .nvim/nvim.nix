@@ -1,0 +1,6 @@
+{
+  my.languages = [
+    "nix"
+    "lua"
+  ];
+}

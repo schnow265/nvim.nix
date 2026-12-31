@@ -9,6 +9,20 @@ My nvim config, made using [nvf](https://nvf.notashelf.dev)
 - dynamic [LSP Server setup](./config/plugins/lsp/servers.nix)
 - [per-project configuration](#per-project)
 
+## Defaults
+
+### Language servers
+
+There are some default LSP servers / languages enabled in [lsp/servers.nix](./config/plugins/lsp/servers.nix):
+
+- Enabled Languages:
+  - `env`
+  - `json`
+  - `markdown`
+  - `toml`
+- Enabled LSPs:
+  - `harper`
+
 ## Usage
 
 Add this flake as an input. To build it against your own `nixpkgs`, use
