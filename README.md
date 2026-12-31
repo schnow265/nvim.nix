@@ -1,25 +1,41 @@
 # nvf.nix
 
-My Neovim, configured with [nvf](https://github.com/notashelf/nvf).
+My nvim config, made using [nvf](https://nvf.notashelf.dev)
 
-## Outputs
+## Special "Features"
 
-- `packages.<system>.default`: standalone Neovim (`nix run .`)
-- `homeModules.default`: enables `programs.nvf` with this config, sets `MANPAGER` and the `zk` editor
-- `overlays.default`: `neovim-unwrapped` from upstream with extra pull requests applied
+- Patched `nvim` via [`tack`](./.tack/tack.toml)
+- *fun* [lsp setup](./config/plugins/lsp/servers.nix)
 
-The `barbar.nvim` plugin is unfree (JSON License). A home-manager config using the module has to allow it in `nixpkgs.config.allowUnfreePredicate`.
+## Usage
 
-## Layout
+### home-manager
 
-- `config/`: nvf modules, every file is imported
-- `modules/home.nix`: the home-manager module
-- `overlay.nix`: the Neovim build
+After adding the input, add the following statemept to your `modules` array:
 
-## Updating
+```nix
+inputs.<input-name>.homeModules.default
+```
 
-Inputs and Neovim patches are pinned with tack in `.tack/pins.toml`:
+> The Plugin `barbar.nvim` uses the JSON license, so the package has to be added manually to `nixpkgs.config.allowUnfreePredicate` for this to work properly.
 
-```bash
-tack update
+### Running from Git
+
+You just need to have nix installed and the features `nix-command` and `flakes` enabled in your config.
+
+The following command will download everything required and then launch you directly into neovim.
+
+```shell
+nix run github:schnow265/nvf.nix
+
+# To open a file or folder
+nix run github:schnow265/nvf.nix -- path/to/item
+```
+
+### Add to Profile
+
+If you don't want to start using home-manager, you can add it to the profile instead.
+
+```shell
+nix profile add github:schnow265/nvf.nix
 ```
