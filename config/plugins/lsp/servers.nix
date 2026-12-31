@@ -56,24 +56,24 @@ in
     "servers"
   ]) servers;
 
-  options.my = {
+  options.neovim = {
     languages = mkNames "Languages to enable as `vim.languages.<name>`.";
     lsps = mkNames "LSP presets to enable as `vim.lsp.presets.<name>`.";
     servers = mkNames "Servers to enable as `vim.lsp.servers.<name>`.";
   };
 
   config = {
-    my = { inherit languages lsps servers; };
+    neovim = { inherit languages lsps servers; };
 
-    vim.languages = lib.genAttrs config.my.languages (_: {
+    vim.languages = lib.genAttrs config.neovim.languages (_: {
       enable = true;
     });
 
-    vim.lsp.presets = lib.genAttrs config.my.lsps (_: {
+    vim.lsp.presets = lib.genAttrs config.neovim.lsps (_: {
       enable = true;
     });
 
-    vim.lsp.servers = lib.genAttrs config.my.servers (_: {
+    vim.lsp.servers = lib.genAttrs config.neovim.servers (_: {
       enable = true;
     });
   };

@@ -1,4 +1,4 @@
-# nvf.nix
+# nvim.nix
 
 > Let's just framework a framework
 
@@ -29,8 +29,8 @@ Add this flake as an input. To build it against your own `nixpkgs`, use
 `follows`:
 
 ```nix
-inputs.<input-name> = {
-  url = "github:schnow265/nvf.nix";
+inputs.nvimnix = {
+  url = "github:schnow265/nvim.nix";
   inputs.nixpkgs.follows = "nixpkgs";
 };
 ```
@@ -43,7 +43,7 @@ input).
 After adding the input, add the following statemept to your `modules` array:
 
 ```nix
-inputs.<input-name>.homeModules.default
+inputs.nvimnix.homeModules.default
 ```
 
 > The Plugin `barbar.nvim` uses the JSON license, so the package has to be added manually to `nixpkgs.config.allowUnfreePredicate` for this to work properly.
@@ -53,7 +53,7 @@ inputs.<input-name>.homeModules.default
 After adding the input, add the following statement to your `modules` array:
 
 ```nix
-inputs.<input-name>.nixosModules.default
+inputs.nvimnix.nixosModules.default
 ```
 
 > The `barbar.nvim` license note above applies here too.
@@ -65,10 +65,10 @@ You just need to have nix installed and the features `nix-command` and `flakes` 
 The following command will download everything required and then launch you directly into neovim.
 
 ```shell
-nix run github:schnow265/nvf.nix
+nix run github:schnow265/nvim.nix
 
 # To open a file or folder
-nix run github:schnow265/nvf.nix -- path/to/item
+nix run github:schnow265/nvim.nix -- path/to/item
 ```
 
 ### Add to Profile
@@ -76,7 +76,7 @@ nix run github:schnow265/nvf.nix -- path/to/item
 If you don't want to start using home-manager, you can add it to the profile instead.
 
 ```shell
-nix profile add github:schnow265/nvf.nix
+nix profile add github:schnow265/nvim.nix
 
 # then just call nvim as usual
 nvim
@@ -86,14 +86,12 @@ nvim
 
 #### Per project
 
-`lib.mkNeovim` builds this config plus the modules of a project. `path` is either
-a directory of `.nix` files or a single file.
+`lib.mkNeovim` builds this config plus the modules of a project. `path` is either a directory of `.nix` files or a single file.
 
 ```nix
-# in the project's flake, with this repo as the input `nvim`
 devShells.${system}.default = pkgs.mkShell {
   packages = [
-    (nvim.lib.mkNeovim {
+    (nvimnix.lib.mkNeovim {
       inherit system;
       path = ./nvim; # or ./nvim.nix
     })
@@ -103,17 +101,17 @@ devShells.${system}.default = pkgs.mkShell {
 
 Each file is an ordinary nvf module and all [default options are avaliable](https://nvf.notashelf.dev/options.html).
 
-The extras `my.languages`, `my.lsps` and `my.servers` add to the lists in [`servers.nix`](./config/plugins/lsp/servers.nix), making it easier to enable more languages:
+The extras `neovim.languages`, `neovim.lsps` and `neovim.servers` add to the lists in [`servers.nix`](./config/plugins/lsp/servers.nix), making it easier to enable more languages:
 
 ```nix
 # nvim/rust.nix
 { pkgs, ... }:
 {
-  my.languages = [ "rust" ];
-  my.lsps = [ "tailwindcss-language-server" ];
+  neovim.languages = [ "rust" ];
+  neovim.lsps = [ "tailwindcss-language-server" ];
 
   # extra packages on Neovim's PATH
-  my.runtimeDeps.rust = [ pkgs.cargo ];
+  neovim.runtimeDeps.rust = [ pkgs.cargo ];
 }
 ```
 
@@ -139,7 +137,7 @@ Add more from an nvf module, such as a file passed to `mkNeovim`:
 
 ```nix
 {
-  my.neovimPatches = [
+  neovim.neovimPatches = [
     {
       url = "https://github.com/neovim/neovim/pull/<number>.diff";
       hash = "sha256-...";

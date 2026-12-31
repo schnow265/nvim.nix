@@ -1,5 +1,5 @@
 {
-  my.languages = [
+  neovim.languages = [
     "nix"
     "lua"
   ];
