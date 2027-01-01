@@ -13,7 +13,7 @@
 
     # Neovim's source, built by ./overlay.nix
     neovim = {
-      url = "github:neovim/neovim";
+      url = "github:neovim/neovim/release-0.13";
       flake = false;
     };
   };
