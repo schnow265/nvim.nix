@@ -39,6 +39,39 @@ inputs.nvimnix = {
 `nix flake update` updates the pins, including Neovim's source (the `neovim`
 input).
 
+### Using with tack
+
+If you perfer tack's patching mechanism, you have to follow a few more steps.
+
+After adding a neovim source input with `type = "fetch"`, tell this flake to follow the input:
+
+```toml
+[inputs.nvf-nix]
+url = "gh:schnow265/nvim.nix"
+follows = { neovim = "neovim" }
+
+[inputs.neovim]
+url = "gh:neovim/neovim"
+type = "fetch"
+```
+
+Then within your `flake.nix` add the following to the let block of your flake:
+
+```nix
+tack = import ./.tack;
+overrides = args.tackOverrides or { };
+pins = tack { inherit overrides; };
+
+neovim = {
+  outPath = pins.neovim;
+  shortRev = builtins.substring 0 7 pins._meta.neovim.rev;
+};
+
+inputs = tack { overrides = { inherit neovim; } // overrides; };
+```
+
+This sets the shortRev which this flake needs to get the version.
+
 ### home-manager
 
 After adding the input, add the following statemept to your `modules` array:
