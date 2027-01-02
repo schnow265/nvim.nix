@@ -7,5 +7,7 @@
     preventJunkFiles = false;
 
     lineNumberMode = "number";
+
+    options.exrc = true;
   };
 }
